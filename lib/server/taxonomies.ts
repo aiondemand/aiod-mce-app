@@ -9,3 +9,9 @@ export const fetchTaxonomy = async (taxonomyType: TaxonomyType): Promise<Taxonom
         revalidate: 60 * 60 * 24 // 24 hours
     });
 }
+
+export const fetchEnum = async (enumType: string): Promise<string[]> => {
+    return AiodAPI.fetch<string[]>(`/v2/${enumType}`, undefined, {
+        revalidate: 60 * 60 * 24 // 24 hours
+    });
+}

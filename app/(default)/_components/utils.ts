@@ -4,6 +4,7 @@ export const supportedAssetTypes = [
     "organisations",
     "projects",
     "datasets",
+    "ml_models",
     "case_studies",
     "publications",
 ]
