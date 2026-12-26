@@ -1,6 +1,6 @@
 "use client"
 
-import { News, Resource, Event, Project, Organisation, CaseStudy, Dataset, Publication } from "@/lib/server/types";
+import { News, Resource, Event, Project, Organisation, CaseStudy, Dataset, Publication, MLModel } from "@/lib/server/types";
 import { NewsEditor } from "./forms/news-editor";
 import { EventEditor } from "./forms/event-editor";
 import { ProjectEditor } from "./forms/project-editor";
@@ -9,6 +9,7 @@ import { CaseStudiesEditor } from "./forms/case-studies-editor";
 import { ensurePlural } from "@/app/(default)/_components/utils";
 import { DatasetEditor } from "./forms/dataset-editor";
 import { PublicationEditor } from "./forms/publication-editor";
+import { MLModelEditor } from "./forms/ml-model-editor";
 
 interface AssetEditorFormProps {
     isPending: boolean;
@@ -56,6 +57,11 @@ export const AssetEditorForm: React.FC<AssetEditorFormProps> = (props) => {
             return <PublicationEditor
                 {...props}
                 asset={props.asset as Publication}
+            />
+        case 'ml_models':
+            return <MLModelEditor
+                {...props}
+                asset={props.asset as MLModel}
             />
         default:
             return <div className="text-center p-4 border bg-secondary border-border rounded-md">

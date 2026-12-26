@@ -241,6 +241,16 @@ export const datasetSchema = resourceBaseSchema.extend({
 
 export type Dataset = z.infer<typeof datasetSchema>;
 
+export const mlModelSchema = resourceBaseSchema.extend({
+  license: z.string().optional(),
+  version: z.string().max(256).optional(),
+  pid: z.string().max(256).optional(),
+  type: z.string().optional(),
+  is_accessible_for_free: z.boolean().optional(),
+});
+
+export type MLModel = z.infer<typeof mlModelSchema>;
+
 export const organisationSchema = resourceBaseSchema.extend({
   type: z.string().optional(),
   contact_details: z.string().optional(),
@@ -248,7 +258,7 @@ export const organisationSchema = resourceBaseSchema.extend({
 
 export type Organisation = z.infer<typeof organisationSchema>;
 
-export type Resource = Event | Publication | EducationalResource | News | Project | Organisation | CaseStudy | Dataset;
+export type Resource = Event | Publication | EducationalResource | News | Project | Organisation | CaseStudy | Dataset | MLModel;
 
 export const contactSchema = z.object({
   name: z.string(),
